@@ -1,0 +1,15 @@
+employee_id,full_name,department,role,location,manager,remaining_leave_days,work_mode,start_date
+EMP-1001,Laila Haddad,Executive,Chief Operating Officer,Cairo,,18,On-site,2019-02-11
+EMP-1017,Marcus Bell,Engineering,Head of Engineering,London,Laila Haddad,12,Hybrid,2020-06-01
+EMP-1023,Priya Raman,Engineering,Senior Backend Engineer,Bangalore,Marcus Bell,9,Remote,2021-03-15
+EMP-1031,Tomasz Nowak,Engineering,Data Engineer,Warsaw,Marcus Bell,21,Remote,2022-09-05
+EMP-1042,Nour El-Sayed,People Ops,HR Business Partner,Cairo,Laila Haddad,14,Hybrid,2021-11-22
+EMP-1048,Daniel Okafor,People Ops,Talent Acquisition Lead,Lagos,Nour El-Sayed,6,Remote,2022-01-10
+EMP-1055,Sofia Marquez,Finance,Finance Manager,Madrid,Laila Haddad,17,Hybrid,2020-10-19
+EMP-1063,Hannah Kim,Finance,Payroll Specialist,London,Sofia Marquez,3,On-site,2023-04-03
+EMP-1070,Omar Farouk,Sales,Account Executive,Dubai,Grace Turner,11,Hybrid,2023-07-17
+EMP-1076,Grace Turner,Sales,Head of Sales,London,Laila Haddad,8,Hybrid,2019-08-26
+EMP-1084,Yuki Tanaka,Product,Product Manager,Berlin,Marcus Bell,15,Hybrid,2022-05-09
+EMP-1091,Ahmed Mansour,IT,IT Service Desk Analyst,Cairo,Marcus Bell,20,On-site,2024-02-12
+EMP-1103,Elena Petrova,Legal,Legal Counsel,Berlin,Laila Haddad,13,Hybrid,2021-01-18
+EMP-1112,Lucas Ferreira,Engineering,Junior Frontend Engineer,Lisbon,Priya Raman,24,Remote,2026-09-01

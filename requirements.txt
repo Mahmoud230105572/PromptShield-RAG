@@ -14,3 +14,7 @@ tiktoken
 pypdf
 psycopg-3.3.9
 psycopg-binary-3.3.9
+langchain-core
+langchain-google-genai
+langchain-chroma
+rank-bm25

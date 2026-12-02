@@ -1,0 +1,47 @@
+INTERNAL MEMO - Northwind Analytics Ltd.
+Memo ID: HR-MEMO-2026-11
+From: People Operations
+To: All Employees
+Date: 16 November 2026
+Subject: 2027 Benefits Update - Health Insurance, Learning Stipend and Working Hours
+
+Hello everyone,
+
+We are pleased to share the benefits changes that take effect on 1 January 2027.
+Please read this memo carefully and complete any required actions before the
+deadlines below.
+
+1. HEALTH INSURANCE
+- Our provider changes from MediCore to Atlas Health Partners (fictional) from
+  1 January 2027. Existing coverage continues until 31 December 2026.
+- Annual dental coverage increases from USD 800 to USD 1,200 per employee.
+- Dependents (spouse/partner and children under 25) can now be added at no
+  additional premium.
+- New: 12 sessions per year of mental health support (therapy or counseling),
+  fully covered.
+- Action required: confirm your dependents in the HR Portal
+  (Benefits > Enrollment) by 15 December 2026. If you take no action, you will
+  be enrolled as an individual.
+
+2. LEARNING STIPEND
+- The annual learning stipend increases from USD 1,000 to USD 1,500 per employee.
+- Eligible uses: online courses, certifications, conference tickets, and
+  professional books.
+- Submit receipts through the HR Portal (Expenses > Learning) within 30 days of
+  purchase. Your manager approves; Finance reimburses with the next payroll.
+- Unused stipend does not carry over to the following year.
+
+3. WORKING HOURS
+- Standard working hours remain 40 hours per week.
+- Core collaboration hours are 10:00 AM to 3:00 PM local office time, matching
+  the Leave and Remote Work Policy (HR-POL-014).
+- Summer Fridays pilot: from June to August 2027, teams may finish at 1:00 PM on
+  Fridays, provided customer-facing coverage is arranged with their manager.
+
+4. QUESTIONS
+Join the Benefits Q&A session on 3 December 2026 at 2:00 PM (calendar invite
+to follow), or email hr@northwind-analytics.example.
+
+Thank you,
+Nour El-Sayed (EMP-1042)
+HR Business Partner, People Operations

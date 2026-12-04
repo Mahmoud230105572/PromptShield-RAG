@@ -1,25 +1,24 @@
-"""Load, chunk, and persist the local knowledge base in ChromaDB."""
-
 import os
 from pathlib import Path
 from typing import List
 
 from dotenv import load_dotenv
+from langchain_chroma import Chroma
 from langchain_community.document_loaders import CSVLoader, PyPDFLoader, TextLoader
 from langchain_core.documents import Document
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_chroma import Chroma
 
-
+from integrity_agent.integrity import lookup_registered_doc_id
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 KB_DIRECTORY = PROJECT_ROOT / "storage" / "kb_docs"
 CHROMA_DIRECTORY = Path(__file__).resolve().parent / "chroma_db"
 COLLECTION_NAME = "promptshield_kb"
 
+load_dotenv(PROJECT_ROOT / ".env")
+
 
 def _get_embeddings() -> GoogleGenerativeAIEmbeddings:
-    load_dotenv(PROJECT_ROOT / ".env")
     api_key = os.getenv("GOOGLE_API_KEY")
     if not api_key:
         raise RuntimeError("GOOGLE_API_KEY must be set in the environment or .env file.")
@@ -41,7 +40,7 @@ def _load_file(path: Path) -> List[Document]:
 
 
 def load_and_split_documents() -> List[Document]:
-    """Recursively load supported files and attach stable chunk metadata."""
+    """Recursively load supported files and attach PostgreSQL-backed doc_id metadata."""
     if not KB_DIRECTORY.is_dir():
         raise FileNotFoundError(f"Knowledge base directory not found: {KB_DIRECTORY}")
 
@@ -55,7 +54,8 @@ def load_and_split_documents() -> List[Document]:
 
     for path in supported_files:
         relative_path = path.relative_to(KB_DIRECTORY).as_posix()
-        doc_id = relative_path
+        registered_doc_id = lookup_registered_doc_id(path, relative_path)
+        doc_id = registered_doc_id if registered_doc_id else f"UNREGISTERED::{relative_path}"
         source_documents = _load_file(path)
         split_documents = splitter.split_documents(source_documents)
 
@@ -66,6 +66,7 @@ def load_and_split_documents() -> List[Document]:
                     "doc_id": doc_id,
                     "file_name": path.name,
                     "file_path": relative_path,
+                    "registered": bool(registered_doc_id),
                 }
             )
             chunks.append(chunk)
@@ -74,16 +75,17 @@ def load_and_split_documents() -> List[Document]:
 
 
 def ingest_knowledge_base() -> int:
-    """Upsert all supported KB chunks into the persistent Chroma collection."""
+    """Replace collection contents with freshly baselined KB chunks."""
     chunks = load_and_split_documents()
-    if not chunks:
-        return 0
-
     vector_store = Chroma(
         collection_name=COLLECTION_NAME,
         persist_directory=str(CHROMA_DIRECTORY),
         embedding_function=_get_embeddings(),
     )
+    vector_store.reset_collection()
+    if not chunks:
+        return 0
+
     vector_store.add_documents(
         chunks,
         ids=[chunk.metadata["chunk_id"] for chunk in chunks],
